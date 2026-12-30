@@ -1,0 +1,194 @@
+/* The end: ruled paper, and the visitor's words as large as the names of the partials. */
+.order {
+  position: relative;
+  padding-block: 14svh 4rem;
+}
+
+.ruled {
+  position: relative;
+  padding: 1.75rem var(--edge);
+}
+
+.ruled .line {
+  bottom: 0;
+}
+
+.words-row .hz {
+  margin-bottom: 2.5rem;
+}
+
+.words-row textarea {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  padding: 0.08em 0 0.14em;
+  overflow: hidden;
+  background: none;
+  font-size: calc(var(--huge) * var(--fit, 1));
+  line-height: 0.92;
+  text-align: end;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+  resize: none;
+  caret-color: var(--hot);
+  field-sizing: content;
+}
+
+.words-row textarea:focus-visible {
+  outline-offset: 0;
+}
+
+.under {
+  margin-top: 1rem;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  font-weight: 700;
+}
+
+.mail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.mail input {
+  width: calc(100% + 0.5rem);
+  min-height: 3.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  padding-inline: 0.5rem;
+  background: none;
+  font-weight: 700;
+  text-align: end;
+}
+
+.mail input::placeholder {
+  color: oklch(0.5 0.015 172);
+  font-weight: 500;
+  opacity: 1;
+}
+
+.mail input:focus-visible {
+  outline-offset: -3px;
+}
+
+.error {
+  grid-column: 1 / -1;
+  padding-bottom: 0.5rem;
+  font-weight: 700;
+  text-align: end;
+}
+
+.copies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  padding-block: 0.75rem;
+}
+
+.copies [role='status'] {
+  margin-left: auto;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 24svh;
+}
+
+.send .line {
+  top: 50%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+
+.send p {
+  max-width: 15rem;
+}
+
+.send button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.send:has(button:active) {
+  background: var(--hot);
+}
+
+.send button:hover {
+  text-decoration: underline 0.06em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: none;
+}
+
+.sent {
+  display: grid;
+  justify-items: start;
+  gap: 0.875rem;
+  padding: 3rem var(--edge) 0;
+  scroll-margin-top: 4rem;
+}
+
+.sent[hidden] {
+  display: none;
+}
+
+.sent pre {
+  max-width: 34rem;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: 4rem var(--edge) 3rem;
+  background: var(--white);
+}
+
+@media (min-width: 60rem) {
+  footer {
+    grid-template-columns: repeat(3, minmax(0, 23rem));
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 47.99rem), (orientation: portrait) {
+  .send {
+    display: block;
+    min-height: 0;
+    padding-block: 2.5rem 3rem;
+  }
+
+  .send .line {
+    top: auto;
+    bottom: 0;
+    translate: none;
+  }
+
+  .send button {
+    display: block;
+    margin: 2rem 0 0 auto;
+  }
+
+  .copies [role='status'] {
+    width: 100%;
+    margin: 0;
+  }
+}

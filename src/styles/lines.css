@@ -1,0 +1,53 @@
+/* The five lines: one canvas behind the page. The markers say where a straight line lies. */
+.lines {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.line {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+/* Until the canvas draws, and without scripts, the markers are the lines themselves. */
+.drawn .line {
+  visibility: hidden;
+}
+
+.line[data-line='nominal'] {
+  height: 3px;
+}
+
+.line[data-line='quint'] {
+  height: 7px;
+}
+
+.line[data-line='tierce'] {
+  height: 12px;
+}
+
+.line[data-line='prime'] {
+  height: 17px;
+}
+
+.line[data-line='hum'] {
+  height: 23px;
+}
+
+@media (forced-colors: active) {
+  .lines {
+    forced-color-adjust: none;
+    background: #fff;
+  }
+}

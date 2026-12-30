@@ -1,0 +1,63 @@
+.ring {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 20svh 44svh auto;
+  row-gap: 4svh;
+  padding-block: max(5svh, 2.5rem) 6svh;
+}
+
+.ring > .aside,
+.ring h2,
+.ring .order-now,
+.tools {
+  margin-inline: var(--edge);
+}
+
+.order-now {
+  align-self: center;
+  justify-self: end;
+  letter-spacing: -0.02em;
+}
+
+.order-now span {
+  display: inline-block;
+  padding-block: 0.06em;
+}
+
+.order-now .now {
+  background: var(--hot);
+}
+
+.ring h2 {
+  align-self: center;
+  max-width: 12rem;
+}
+
+.weave {
+  grid-column: 1 / -1;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  justify-content: end;
+  gap: 0.75rem 2rem;
+  max-width: min(40rem, 50vw);
+}
+
+@media (max-width: 47.99rem), (orientation: portrait) {
+  .ring {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 42svh auto auto;
+    padding-top: 5rem;
+  }
+
+  .tools {
+    grid-row: 4;
+    max-width: none;
+    justify-content: start;
+  }
+}

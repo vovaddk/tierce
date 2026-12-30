@@ -1,0 +1,117 @@
+.listen {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 20svh auto minmax(24rem, 62svh);
+  row-gap: 2.5rem;
+  padding-top: 14svh;
+  padding-bottom: 12svh;
+}
+
+/* A sixth row, for a tone that is not there: thin letters on a broken line. */
+.ghost {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: var(--edge);
+  background: color-mix(in oklab, var(--hot) calc(var(--ear, 0) * 100%), transparent);
+}
+
+.ghost::before {
+  flex: 1;
+  order: 1;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 9px, transparent 9px 18px);
+  content: '';
+}
+
+.ghost .huge {
+  order: 2;
+  font-size: min(18.5svh, 15.6vw);
+  font-weight: 200;
+  letter-spacing: -0.045em;
+}
+
+.listen .aside {
+  align-self: start;
+  margin-inline: var(--edge);
+}
+
+.ladder {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.ladder li {
+  position: absolute;
+  top: var(--at);
+  inset-inline: 0;
+}
+
+.ladder .line {
+  top: 0;
+  translate: 0 -50%;
+}
+
+.ladder p {
+  position: absolute;
+  top: 0;
+  right: var(--edge);
+  translate: 0 -50%;
+}
+
+@media (min-width: 60rem) and (orientation: landscape) {
+  .listen {
+    grid-template-columns: 27rem minmax(0, 1fr);
+    grid-template-rows: 20svh minmax(24rem, 58svh);
+    row-gap: 7svh;
+    padding-top: 6svh;
+  }
+
+  .ghost {
+    grid-column: 1 / -1;
+  }
+
+  .ladder {
+    margin-top: 0;
+  }
+
+  /* The lines cross the whole page and pass behind the words on the left. */
+  .ladder p {
+    right: auto;
+    left: max(1rem, min(12vw, 100% - 33rem));
+  }
+}
+
+@media (max-width: 47.99rem), (orientation: portrait) {
+  .ghost {
+    display: block;
+  }
+
+  .ghost::before {
+    position: absolute;
+    top: 82%;
+    inset-inline: calc(var(--edge) + 4.5rem) 0;
+  }
+
+  .ghost .hz {
+    position: absolute;
+    top: 82%;
+    translate: 0 -50%;
+  }
+
+  .ghost .huge {
+    position: absolute;
+    right: var(--edge);
+    bottom: calc(18% + 0.7rem);
+  }
+
+  .ladder p {
+    right: var(--edge);
+    left: var(--edge);
+    width: fit-content;
+    max-width: 21rem;
+  }
+}

@@ -1,0 +1,139 @@
+/* First screen: five rows, five words, five lines. */
+.rows {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  height: 100svh;
+  min-height: 22rem;
+}
+
+.row {
+  position: relative;
+  min-height: 0;
+}
+
+.row .line {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.row > button:first-of-type {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  padding: 0 var(--edge);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.row > button:first-of-type:focus-visible {
+  outline-width: 4px;
+  outline-offset: -8px;
+}
+
+.hz {
+  font-weight: 700;
+}
+
+.said {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--edge) + 7.5rem);
+  max-width: 21rem;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.all-five {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--edge) + 7.5rem);
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  translate: 0 -50%;
+}
+
+/* Marks where the visitor may touch before anything has sounded. */
+@media (hover: hover) {
+  .row > button:first-of-type:hover .hz {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.no-sound {
+  position: absolute;
+  top: 2.5%;
+  left: calc(var(--edge) + 7.5rem);
+}
+
+@media (max-width: 47.99rem), (orientation: portrait) {
+  /* The words need the whole width, so they stand on the lines like writing on ruled paper. */
+  .row .line {
+    top: 82%;
+  }
+
+  .row > button:first-of-type {
+    display: block;
+  }
+
+  .row .huge {
+    position: absolute;
+    right: var(--edge);
+    bottom: calc(18% + 0.5rem);
+  }
+
+  .row .hz {
+    position: absolute;
+    top: 82%;
+    left: var(--edge);
+    translate: 0 -50%;
+  }
+
+  .row-nominal .said {
+    top: 82%;
+    left: auto;
+    right: var(--edge);
+  }
+
+  .row-tierce .said {
+    top: 0.125rem;
+    left: var(--edge);
+    right: var(--edge);
+    max-width: 19rem;
+    translate: none;
+  }
+
+  .all-five {
+    top: 82%;
+    left: calc(var(--edge) + 4.75rem);
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+  }
+
+  /* The bead stands taller than the line, so this word moves up a little. */
+  .row-hum .huge {
+    bottom: calc(18% + 1.4rem);
+  }
+}
+
+/* As narrow as its two lines, so that the gap in the line is no wider than the words. */
+@media (min-width: 48rem) and (orientation: landscape) {
+  .row-tierce .said {
+    max-width: 15.5rem;
+  }
+}
+
+/* A phone on its side: the sign needs the corner. */
+@media (max-height: 34rem) and (orientation: landscape) {
+  .row-nominal .hz {
+    margin-left: 2.75rem;
+  }
+}

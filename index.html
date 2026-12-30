@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tierce: hear your bell before it is cast</title>
+    <meta
+      name="description"
+      content="A bell is five lines. Touch them, tune them until they stand still, and hear your bell before it is cast. An invented foundry with real arithmetic."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://vovaddk.github.io/tierce/" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vovaddk.github.io/tierce/" />
+    <meta property="og:title" content="Tierce: hear your bell before it is cast" />
+    <meta
+      property="og:description"
+      content="A bell is five lines. Touch them, tune them until they stand still, and hear your bell before it is cast."
+    />
+    <meta property="og:image" content="https://vovaddk.github.io/tierce/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Five black lines with the enormous words Nominal, Quint, Tierce, Prime and Hum; the tierce row is orange"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Tierce",
+        "url": "https://vovaddk.github.io/tierce/",
+        "description": "Landing page of an invented bell foundry, made for a portfolio."
+      }
+    </script>
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles/index.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#listen">Skip the five lines</a>
+    <canvas class="lines" data-lines aria-hidden="true"></canvas>
+
+    <button class="sign needs-js" type="button" popovertarget="parts" aria-label="Parts of this page">
+      <i></i><i></i><i></i><i></i><i></i>
+    </button>
+    <nav class="parts" id="parts" popover aria-label="Parts of this page">
+      <ol>
+        <li>
+          <a href="#listen"><span>The note nobody cast</span><b class="huge">Listen</b></a>
+        </li>
+        <li>
+          <a href="#weigh"><span>A note, a wall, a weight</span><b class="huge">Weigh</b></a>
+        </li>
+        <li>
+          <a href="#tune"><span>Shave until the rings stop</span><b class="huge">Tune</b></a>
+        </li>
+        <li>
+          <a href="#ring"><span>Five bells change places</span><b class="huge">Ring</b></a>
+        </li>
+        <li>
+          <a href="#order"><span>Your words, your bell</span><b class="huge">Order</b></a>
+        </li>
+      </ol>
+      <button class="do" type="button" popovertarget="parts" popovertargetaction="hide">Close</button>
+    </nav>
+
+    <main id="main">
+      <section class="rows" id="lines" data-station="rows" aria-label="The five partials of your bell">
+        <!--build:rows-->
+        <noscript
+          ><p class="no-sound">
+            Sound and tuning need JavaScript. The words and the figures, for a bell in A4, do not.
+          </p></noscript
+        >
+      </section>
+
+      <section class="listen" id="listen" aria-labelledby="listen-title">
+        <div class="ghost" data-ear>
+          <p class="hz" data-gap>
+            <span data-out="ear"><!--build:ear--></span>
+          </p>
+          <h2 class="huge" id="listen-title" data-gap>Strike note</h2>
+        </div>
+        <div class="aside" data-gap>
+          <p>
+            This is the note you would call your bell by, and nobody cast it. It is in none of the five lines.
+            Your ear takes the nominal and the tones above it, and makes up a note an octave lower.
+          </p>
+          <p class="needs-js" data-out="proof"><!--build:proof--></p>
+          <div class="buttons needs-js">
+            <button class="do" type="button" data-without-prime>Strike without the prime</button>
+            <button class="do light" type="button" data-strike>Strike all five</button>
+          </div>
+          <label class="volume needs-js"
+            >Volume <input type="range" min="0" max="100" step="5" value="70" data-volume
+          /></label>
+        </div>
+        <ol class="ladder" data-station="ladder" aria-label="The five partials at their pitch, highest first">
+          <!--build:ladder-->
+        </ol>
+      </section>
+
+      <section class="weigh" id="weigh" aria-labelledby="weigh-title">
+        <div class="aside" data-gap>
+          <h2 id="weigh-title">The note sets the weight</h2>
+          <p>
+            Half the width sounds an octave higher and takes an eighth of the metal. A thicker wall sounds
+            higher too, so for the same note a heavy bell must be wider.
+          </p>
+          <fieldset class="choice needs-js" data-switch="wall">
+            <legend class="visually-hidden">Wall</legend>
+            <!--build:walls-->
+          </fieldset>
+        </div>
+        <p class="huge note" data-gap>
+          <span data-out="note"><!--build:note--></span>
+        </p>
+        <ol
+          class="metal"
+          data-station="bell"
+          aria-label="Where the metal of each partial lies, from the lip up"
+        >
+          <!--build:metal-->
+        </ol>
+        <div class="note-line needs-js">
+          <label class="visually-hidden" for="note">Strike note</label>
+          <input id="note" type="range" min="60" max="84" step="1" value="69" data-note />
+          <span class="low" aria-hidden="true">C4</span>
+          <span class="high" aria-hidden="true">C6</span>
+        </div>
+        <div class="aside weight-words" data-gap>
+          <p>
+            <span data-out="diameter"><!--build:diameter--></span> across,
+            <span data-out="height"><!--build:height--></span> high, sounding
+            <span data-out="note-hz"><!--build:noteHz--></span> when it is tuned.
+          </p>
+          <p>
+            An estimate. Checked on 38,034 bronze bells in
+            <a href="https://dove.cccbr.org.uk/">Dove’s Guide</a>, the rule is within 10 percent for 81 of
+            every 100 and within 15 for 94.
+          </p>
+        </div>
+        <p class="huge mass" data-gap>
+          <span data-out="mass"><!--build:mass--></span>
+        </p>
+      </section>
+
+      <section class="tune" id="tune" aria-labelledby="tune-title">
+        <div class="aside tune-words" data-gap>
+          <h2 id="tune-title">Shave the wall until the rings stand still</h2>
+          <p>
+            A bell is cast a little thick, so its partials come out sharp. A line that is out of tune turns.
+            Bring the cutter down inside the bell: each height belongs mostly to one partial, and every cut
+            lowers it.
+          </p>
+        </div>
+        <div class="disc" data-station="rings">
+          <ol class="labels" aria-label="Distance of each partial from its target, in cents">
+            <!--build:labels-->
+          </ol>
+          <div class="lathe" data-lathe>
+            <!--build:lathe-->
+            <input
+              class="cutter needs-js"
+              type="range"
+              min="0"
+              max="24"
+              step="1"
+              value="0"
+              aria-label="Cutter, from the shoulder down to the lip"
+              data-cutter
+            />
+          </div>
+        </div>
+        <div class="aside tune-verdict" data-gap>
+          <p>
+            <b data-out="verdict"><!--build:verdict--></b>
+          </p>
+          <div class="buttons needs-js">
+            <button class="do" type="button" data-strike>Strike it now</button>
+            <button class="do light" type="button" data-uncut>Undo all cuts</button>
+            <button class="do light" type="button" data-recast>Cast another</button>
+            <button class="do light" type="button" aria-pressed="false" data-hold>Hold the rings</button>
+          </div>
+        </div>
+        <div class="aside tune-notes" data-gap>
+          <fieldset class="choice needs-js" data-switch="depth">
+            <legend>Depth of cut</legend>
+            <label><input type="radio" name="depth" value="10" /><span>half</span></label>
+            <label><input type="radio" name="depth" value="20" checked /><span>as planned</span></label>
+            <label><input type="radio" name="depth" value="35" /><span>too deep</span></label>
+          </fieldset>
+          <p>
+            The casting is an example made from a number. The heights are a model after
+            <a href="https://www.hibberts.co.uk/the-tuning-of-westminster-abbey-tenor/"
+              >published work on tuning</a
+            >, and the cuts are drawn ten times too deep. A foundry has no undo.
+          </p>
+        </div>
+      </section>
+
+      <section class="ring" id="ring" aria-labelledby="ring-title">
+        <h2 data-gap id="ring-title">Five bells, one line each</h2>
+        <p class="huge order-now" aria-hidden="true" data-row data-gap>
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+        </p>
+        <div class="weave" data-station="weave"></div>
+        <div class="aside" data-gap>
+          <p>
+            Hung with others, a bell does not play a tune. All five strike once, then neighbours change places
+            and all five strike again. No order comes twice.
+          </p>
+          <p data-out="course-note"><!--build:courseNote--></p>
+        </div>
+        <div class="tools needs-js">
+          <button class="do" type="button" data-peal>
+            <span data-out="peal-label">Ring the course</span>
+          </button>
+          <fieldset class="choice" data-switch="method">
+            <legend class="visually-hidden">Method</legend>
+            <label><input type="radio" name="method" value="hunt" checked /><span>Plain Hunt</span></label>
+            <label><input type="radio" name="method" value="bob" /><span>Plain Bob</span></label>
+          </fieldset>
+          <label class="pace">Pace <input type="range" min="1" max="5" step="1" value="3" data-pace /></label>
+        </div>
+      </section>
+
+      <section class="bronze" id="bell" data-station="bronze" aria-labelledby="bell-title">
+        <!--build:line_nominal--><!--build:line_quint--><!--build:line_tierce--><!--build:line_prime--><!--build:line_hum-->
+        <div class="stage" data-stage><!--build:bell--></div>
+        <div class="aside bronze-words" data-gap>
+          <h2 id="bell-title">The bell behind the lines</h2>
+          <p>
+            Bronze, 77 parts copper to 23 of tin, poured at about 1,100 °C and left in the pit for days. The
+            lines were a drawing of its partials. A real bell has dozens more and no strings.
+          </p>
+          <div class="buttons needs-js">
+            <button class="do" type="button" data-strike>Strike it</button>
+          </div>
+          <label class="turn needs-js"
+            >Turn it <input type="range" min="0" max="360" step="5" value="0" data-turn
+          /></label>
+        </div>
+      </section>
+
+      <section class="order" id="order" data-station="ruled" aria-labelledby="order-title">
+        <div class="ruled words-row">
+          <h2 class="hz" id="order-title"><label for="words">Your words on it</label></h2>
+          <textarea
+            class="huge"
+            id="words"
+            rows="1"
+            maxlength="28"
+            spellcheck="false"
+            autocapitalize="characters"
+            aria-describedby="words-help"
+            data-inscription
+          >
+I CALL THE LIVING</textarea>
+          <p class="under" id="words-help">
+            Type over them. Up to 28 letters, digits and points. They are on the bell above, too.
+          </p>
+          <!--build:line_nominal-->
+        </div>
+        <div class="ruled figures">
+          <p>
+            <span data-out="note"><!--build:note--></span>,
+            <span data-out="note-hz"><!--build:noteHz--></span>
+          </p>
+          <p>
+            <span data-out="diameter"><!--build:diameter--></span> across the lip
+          </p>
+          <p>
+            about <span data-out="mass"><!--build:mass--></span>
+          </p>
+          <p>
+            <span data-out="price"><!--build:price--></span>
+          </p>
+          <!--build:line_quint-->
+        </div>
+        <form class="needs-js" data-enquiry novalidate>
+          <div class="ruled mail">
+            <label for="email">Your email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="120"
+              spellcheck="false"
+              placeholder="name@example.org"
+              required
+            />
+            <p class="error" id="email-error" hidden></p>
+            <!--build:line_tierce-->
+          </div>
+          <div class="ruled copies">
+            <button class="plain" type="button" data-copy="text">Copy the specification</button>
+            <button class="plain" type="button" data-copy="link">Copy a link to this bell</button>
+            <p role="status" data-out="copied"></p>
+            <!--build:line_prime-->
+          </div>
+          <div class="ruled send">
+            <!--build:line_hum-->
+            <p data-gap>This page is a demonstration. Nothing leaves your browser.</p>
+            <button class="huge" type="submit" data-gap>Send</button>
+          </div>
+        </form>
+        <div class="sent" data-sent tabindex="-1" hidden>
+          <h3>Nothing was sent</h3>
+          <p>The foundry is invented, so there is nobody to read it. A real one would now have this:</p>
+          <pre data-out="letter" tabindex="0" role="region" aria-label="The message"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        An invented foundry, made for a developer’s portfolio. Its prices are not real; its arithmetic is, and
+        the sources are listed with <a href="https://github.com/vovaddk/tierce">the code</a>.
+      </p>
+      <p>
+        No sound here is a recording. A small speaker leaves out the hum: use headphones. Founders draw their
+        own walls: the tenor at Wells Cathedral weighs 2,864 kg and sounds C, the one at Derby is a semitone
+        higher and weighs 966 kg.
+      </p>
+      <p>
+        Weights were fitted to <a href="https://dove.cccbr.org.uk/">Dove’s Guide for Church Bell Ringers</a>,
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      </p>
+    </footer>
+    <p class="visually-hidden" role="status" aria-live="polite" data-spoken></p>
+  </body>
+</html>

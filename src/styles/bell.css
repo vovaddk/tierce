@@ -1,0 +1,127 @@
+/* The one picture of the page. */
+.bronze {
+  position: relative;
+  height: 108svh;
+  min-height: 40rem;
+  overflow-x: clip;
+}
+
+.bronze .line:nth-child(1) {
+  top: 28%;
+}
+
+.bronze .line:nth-child(2) {
+  top: 41%;
+}
+
+.bronze .line:nth-child(3) {
+  top: 54%;
+}
+
+.bronze .line:nth-child(4) {
+  top: 67%;
+}
+
+.bronze .line:nth-child(5) {
+  top: 80%;
+}
+
+.stage {
+  position: absolute;
+  top: 4svh;
+  left: 50%;
+  width: min(100svh, 128vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bell-drawing {
+  width: 100%;
+  height: 100%;
+}
+
+.stage[data-live] .bell-drawing {
+  visibility: hidden;
+}
+
+.bell-drawing :is(.stock, .clapper) {
+  fill: var(--ink);
+}
+
+.bell-drawing .bronze {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 12;
+}
+
+.bell-drawing .wires {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+
+.bell-drawing .words {
+  fill: var(--ink);
+  font-size: 58px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.bronze-words {
+  position: absolute;
+  top: 5rem;
+  right: var(--edge);
+  max-width: 16rem;
+}
+
+@media (max-width: 63.99rem), (max-aspect-ratio: 13 / 10) {
+  .bronze {
+    --stage: min(128vw, 110svh);
+
+    height: auto;
+    min-height: 0;
+    padding: calc(var(--stage) + 6svh) var(--edge) 4rem;
+  }
+
+  .bronze .line:nth-child(1) {
+    top: calc(26 / 128 * var(--stage));
+  }
+
+  .bronze .line:nth-child(2) {
+    top: calc(48 / 128 * var(--stage));
+  }
+
+  .bronze .line:nth-child(3) {
+    top: calc(70 / 128 * var(--stage));
+  }
+
+  .bronze .line:nth-child(4) {
+    top: calc(92 / 128 * var(--stage));
+  }
+
+  .bronze .line:nth-child(5) {
+    top: calc(114 / 128 * var(--stage));
+  }
+
+  .stage {
+    width: var(--stage);
+  }
+
+  .bronze-words {
+    position: static;
+    max-width: 23rem;
+  }
+}

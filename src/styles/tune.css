@@ -1,0 +1,184 @@
+.tune {
+  position: relative;
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-block: max(10svh, 4.5rem);
+}
+
+.tune .aside {
+  margin-inline: var(--edge);
+}
+
+.disc {
+  position: relative;
+  justify-self: center;
+  width: var(--d);
+  height: var(--d);
+  --d: min(150vw, 100svh);
+}
+
+.lathe {
+  --w: 35.5%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 1040 / 800;
+  translate: -50% -50%;
+}
+
+.lathe svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.l-bell {
+  fill: var(--ink);
+}
+
+.l-old {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 5;
+  stroke-dasharray: 12 10;
+}
+
+.l-old[hidden] {
+  display: none;
+}
+
+.l-post,
+.l-arm {
+  stroke: var(--ink);
+  stroke-width: 16;
+}
+
+.l-tip {
+  fill: var(--ink);
+}
+
+.lathe:has(.cutter:active) :is(.l-tip, .l-arm) {
+  fill: var(--hot);
+  stroke: var(--hot);
+}
+
+.lathe:has(.cutter:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+}
+
+/* The slider lies over the bell. Its thumb is the cutter in the drawing. */
+input[type='range'].cutter {
+  --thumb: 2.5rem;
+  position: absolute;
+  top: calc((780 - 687.2) / 800 * 100% - var(--thumb) / 2);
+  left: 0;
+  width: 100%;
+  height: calc((687.2 - 35) / 800 * 100% + var(--thumb));
+  opacity: 0;
+  writing-mode: vertical-lr;
+  direction: ltr;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+input[type='range'].cutter::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 100%;
+}
+
+input[type='range'].cutter::-webkit-slider-thumb {
+  width: 100%;
+  height: var(--thumb);
+  margin: 0;
+  border-radius: 0;
+}
+
+input[type='range'].cutter::-moz-range-thumb {
+  height: var(--thumb);
+}
+
+.labels li {
+  position: absolute;
+  z-index: 1;
+  top: var(--at);
+  left: 50%;
+  translate: -50% -50%;
+}
+
+/* Middle of each ring above the centre: see RINGS in lines/formations.ts. */
+.labels [data-label='nominal'] {
+  --at: 2.65%;
+}
+
+.labels [data-label='quint'] {
+  --at: 8.4%;
+}
+
+.labels [data-label='tierce'] {
+  --at: 13.9%;
+}
+
+.labels [data-label='prime'] {
+  --at: 19.35%;
+}
+
+.labels [data-label='hum'] {
+  --at: 24.7%;
+}
+
+.labels button {
+  position: relative;
+  border: 0;
+  padding: 0.0625rem 0.5rem;
+  background: var(--white);
+  font-weight: 700;
+  line-height: 1.375rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.labels .sounding button {
+  background: var(--hot);
+}
+
+.labels [data-near] button {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Wide enough for the disc to fill the height and leave its corners to the words. */
+@media (min-width: 64rem) and (min-aspect-ratio: 8 / 5) {
+  .disc {
+    --d: 94svh;
+  }
+
+  .tune {
+    align-content: center;
+    min-height: 100svh;
+    padding-block: 3svh;
+  }
+
+  .tune .aside {
+    position: absolute;
+    width: calc(50% - 47svh - var(--edge) - 0.75rem);
+    max-width: 19rem;
+  }
+
+  .tune .tune-words {
+    top: 4.5rem;
+    left: 0;
+  }
+
+  .tune .tune-verdict {
+    bottom: 2rem;
+    left: 0;
+  }
+
+  .tune .tune-notes {
+    right: 0;
+    bottom: 2rem;
+  }
+}

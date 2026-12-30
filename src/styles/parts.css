@@ -1,0 +1,154 @@
+/* The sign of five lines, and the sheet behind it, built like the first screen. */
+.sign {
+  position: fixed;
+  z-index: 5;
+  top: 0.625rem;
+  left: calc(var(--edge) - 0.625rem);
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  padding: 0 0.625rem;
+  background: var(--white);
+  cursor: pointer;
+  transition: translate 0.2s ease-out;
+}
+
+.sign.away:not(:focus-visible) {
+  translate: 0 -5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign {
+    transition: none;
+  }
+}
+
+.sign i {
+  height: 1px;
+  background: var(--ink);
+}
+
+.sign i:nth-child(2) {
+  height: 2px;
+}
+
+.sign i:nth-child(3) {
+  height: 3px;
+}
+
+.sign i:nth-child(4) {
+  height: 4px;
+}
+
+.sign i:nth-child(5) {
+  height: 6px;
+}
+
+.sign:active {
+  background: var(--hot);
+}
+
+.parts {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.parts ol {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  height: 100%;
+}
+
+.parts a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 100%;
+  padding-inline: var(--edge);
+  text-decoration: none;
+}
+
+/* The line runs from the words to the name. */
+.parts a::after {
+  order: 1;
+  flex: 1;
+  height: var(--weight);
+  background: var(--ink);
+  content: '';
+}
+
+.parts .huge {
+  order: 2;
+}
+
+.parts li:nth-child(1) {
+  --weight: 3px;
+}
+
+.parts li:nth-child(2) {
+  --weight: 7px;
+}
+
+.parts li:nth-child(3) {
+  --weight: 12px;
+}
+
+.parts li:nth-child(4) {
+  --weight: 17px;
+}
+
+.parts li:nth-child(5) {
+  --weight: 23px;
+}
+
+.parts a:hover span {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.2em;
+}
+
+.parts a:active {
+  background: var(--hot);
+}
+
+.parts a:focus-visible {
+  outline-offset: -6px;
+}
+
+.parts .do {
+  position: absolute;
+  top: 0.375rem;
+  left: var(--edge);
+}
+
+@media (max-width: 47.99rem), (orientation: portrait) {
+  .parts a {
+    flex-wrap: wrap;
+    align-content: end;
+    padding-bottom: 1rem;
+    row-gap: 0.5rem;
+  }
+
+  .parts a span {
+    order: 0;
+    width: 100%;
+    text-align: end;
+  }
+
+  .parts .do {
+    top: 0.5rem;
+  }
+}

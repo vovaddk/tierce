@@ -1,0 +1,94 @@
+.weigh {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(20svh, auto) 36svh auto minmax(20svh, auto);
+  gap: 0 2rem;
+  min-height: 100svh;
+  align-content: center;
+  padding: 3.5rem 0 5svh;
+}
+
+.weigh > .aside,
+.weigh > .huge {
+  margin-inline: var(--edge);
+}
+
+.weigh .huge {
+  align-self: center;
+  justify-self: end;
+}
+
+/* Three walls side by side, so that a longer figure never pushes the bell down. */
+.weigh .choice {
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--edge));
+}
+
+.weigh .choice span {
+  white-space: nowrap;
+}
+
+.metal {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.metal li {
+  position: absolute;
+  bottom: calc(var(--z) * var(--scale, 1) * 133.33%);
+  left: var(--edge);
+  translate: 0 50%;
+}
+
+.note-line {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 1.75rem var(--edge) 2.5rem;
+}
+
+.note-line input {
+  --thumb: 2.75rem;
+}
+
+.note-line span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.note-line .high {
+  right: 0;
+  left: auto;
+}
+
+.weight-words {
+  align-self: center;
+}
+
+@media (max-width: 47.99rem), (orientation: portrait) {
+  .weigh {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 56vw auto auto auto;
+    padding-top: 5rem;
+  }
+
+  .weigh .choice {
+    display: grid;
+  }
+
+  .weigh .note {
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* The bell takes the room beside the names. */
+  .metal span {
+    display: none;
+  }
+
+  .weigh .mass {
+    grid-row: 5;
+    margin-block: 3rem 2.5rem;
+  }
+}
